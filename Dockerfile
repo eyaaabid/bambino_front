@@ -6,7 +6,7 @@ RUN npm ci
 
 COPY . .
 
-ARG NUXT_PUBLIC_API_BASE=http://localhost:8000/api
+ARG NUXT_PUBLIC_API_BASE=https://bambinoback-production.up.railway.app/api
 ENV NUXT_PUBLIC_API_BASE=${NUXT_PUBLIC_API_BASE}
 
 RUN npm run build
