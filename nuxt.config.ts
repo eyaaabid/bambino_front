@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css', '~/assets/css/figma-shell.css'],
   runtimeConfig: {
     public: {
-      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'https://bambinoback-production.up.railway.app/api',
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:4000/api',
     },
   },
   app: {
