@@ -1,0 +1,560 @@
+/**
+ * Coquille d’application alignée sur figma-make :
+ * Layout.tsx (maman) et HealthcareLayout.tsx (pro).
+ */
+
+/* ——— Maman (pink / purple) ——— */
+
+.fm-root-maman {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 45%, #fff1f2 100%);
+}
+
+.fm-header-maman {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #fce7f3;
+}
+
+.fm-header-inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 16px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 640px) {
+  .fm-header-inner {
+    padding: 0 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fm-header-inner {
+    padding: 0 32px;
+  }
+}
+
+.fm-brand-maman {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.fm-brand-mark-maman {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f472b6, #a855f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 25px 50px -12px rgba(244, 114, 182, 0.45);
+}
+
+.fm-brand-mark-maman svg {
+  width: 24px;
+  height: 24px;
+}
+
+.fm-brand-title-maman {
+  font-size: 1.25rem;
+  font-weight: 600;
+  background: linear-gradient(90deg, #db2777, #9333ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.fm-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fm-header-icon-btn {
+  position: relative;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: #4b5563;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fm-header-icon-btn:hover {
+  background: #fdf2f8;
+}
+
+.fm-header-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.fm-notif-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: #ef4444;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fm-header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 1px solid #fce7f3;
+}
+
+.fm-header-avatar-maman {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9a8d4, #c084fc);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fm-header-user-text {
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@media (min-width: 640px) {
+  .fm-header-user-text {
+    display: flex;
+  }
+}
+
+.fm-header-user-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #111827;
+}
+
+.fm-header-user-detail {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.fm-maman-row {
+  flex: 1;
+  display: flex;
+  max-width: 80rem;
+  margin: 0 auto;
+  width: 100%;
+  min-height: 0;
+}
+
+.fm-maman-sidebar {
+  display: none;
+  flex-direction: column;
+  width: 16rem;
+  padding: 24px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .fm-maman-sidebar {
+    display: flex;
+  }
+}
+
+.fm-maman-nav-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 500;
+  color: #374151;
+  transition: all 0.2s ease;
+}
+
+.fm-maman-nav-label {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  line-height: 1.35;
+  padding-top: 2px;
+}
+
+.fm-maman-nav-link > .fm-inline-svg {
+  margin-top: 1px;
+}
+
+.fm-maman-nav-label--mobile {
+  text-align: center;
+  padding-top: 0;
+}
+
+.fm-maman-nav-link:hover {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06);
+}
+
+.fm-maman-nav-link.is-active {
+  background: linear-gradient(90deg, #ec4899, #a855f7);
+  color: #fff;
+  box-shadow: 0 10px 15px -3px rgba(244, 114, 182, 0.35);
+}
+
+.fm-maman-nav-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.fm-inline-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fm-inline-svg :deep(svg) {
+  display: block;
+}
+
+.fm-maman-main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (max-width: 767px) {
+  .fm-maman-main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.fm-maman-mobile-nav {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #fce7f3;
+  padding: 12px 8px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .fm-maman-mobile-nav {
+    display: none;
+  }
+}
+
+.fm-maman-mobile-nav-inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  gap: 2px;
+  max-width: 80rem;
+  margin: 0 auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fm-maman-mobile-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #4b5563;
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.fm-maman-mobile-link.is-active {
+  color: #db2777;
+}
+
+.fm-maman-mobile-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ——— Pro / healthcare (indigo / purple) ——— */
+
+.fm-root-pro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 50%, #fff1f2 100%);
+}
+
+.fm-header-pro {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e0e7ff;
+}
+
+.fm-brand-pro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.fm-brand-mark-pro {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #9333ea);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.35);
+}
+
+.fm-brand-mark-pro svg {
+  width: 22px;
+  height: 22px;
+  color: #fff;
+}
+
+.fm-brand-text-pro {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.fm-brand-title-pro {
+  font-size: 1.25rem;
+  font-weight: 600;
+  background: linear-gradient(90deg, #4f46e5, #9333ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.fm-brand-sub-pro {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.fm-header-icon-btn-pro:hover {
+  background: #eef2ff;
+}
+
+.fm-header-user-pro {
+  border-left-color: #e0e7ff;
+}
+
+.fm-header-avatar-pro {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #818cf8, #a855f7);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fm-header-avatar-pro svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fm-pro-row {
+  flex: 1;
+  display: flex;
+  max-width: 80rem;
+  margin: 0 auto;
+  width: 100%;
+  min-height: 0;
+}
+
+.fm-pro-sidebar {
+  display: none;
+  flex-direction: column;
+  width: 16rem;
+  padding: 24px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .fm-pro-sidebar {
+    display: flex;
+  }
+}
+
+.fm-pro-nav-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 500;
+  color: #374151;
+  transition: all 0.2s ease;
+}
+
+/* Libellé sur une seule ligne horizontale (« Mon établissement », etc.) */
+.fm-pro-nav-label {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  line-height: 1.35;
+  padding-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fm-pro-nav-link > .fm-inline-svg {
+  margin-top: 1px;
+}
+
+.fm-pro-nav-label--mobile {
+  text-align: center;
+  padding-top: 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.fm-pro-nav-link:hover {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06);
+}
+
+.fm-pro-nav-link.is-active {
+  background: linear-gradient(90deg, #6366f1, #9333ea);
+  color: #fff;
+  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.35);
+}
+
+.fm-pro-nav-link.is-active svg,
+.fm-maman-nav-link.is-active svg {
+  color: inherit;
+}
+
+.fm-pro-nav-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.fm-pro-main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 767px) {
+  .fm-pro-main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.fm-pro-mobile-nav {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #e0e7ff;
+  padding: 12px 8px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .fm-pro-mobile-nav {
+    display: none;
+  }
+}
+
+.fm-pro-mobile-nav-inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  gap: 2px;
+  max-width: 80rem;
+  margin: 0 auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fm-pro-mobile-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #4b5563;
+  font-size: 0.6rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.fm-pro-mobile-link.is-active {
+  color: #4f46e5;
+}
+
+.fm-pro-mobile-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
